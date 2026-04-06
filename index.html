@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aaron Norton Music - TikTok Authorization</title>
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, sans-serif;
+            background-color: #111;
+            color: #fff;
+            padding: 2rem;
+            margin: 0;
+        }
+        .container {
+            max-width: 500px;
+            text-align: center;
+        }
+        h1 { color: #d4a843; margin-bottom: 1rem; }
+        p { color: #aaa; margin-bottom: 1.5rem; }
+        code {
+            display: block;
+            padding: 1rem;
+            background-color: #222;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            word-break: break-all;
+            color: #d4a843;
+            border: 1px solid #333;
+        }
+        .error { color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="container" id="content">
+        <h1>TikTok Authorization</h1>
+        <p>Processing...</p>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const error = params.get('error');
+        const errorDesc = params.get('error_description');
+        const container = document.getElementById('content');
+
+        if (error) {
+            container.innerHTML = `
+                <h1 class="error">Authorization Failed</h1>
+                <p>${errorDesc || 'Something went wrong. Please try again.'}</p>
+            `;
+        } else if (code) {
+            container.innerHTML = `
+                <h1>Authorization Successful</h1>
+                <p>Copy this code and paste it into your terminal:</p>
+                <code>${code}</code>
+            `;
+        } else {
+            container.innerHTML = `
+                <h1>TikTok Authorization</h1>
+                <p>Waiting for authorization...</p>
+            `;
+        }
+    </script>
+</body>
+</html>
